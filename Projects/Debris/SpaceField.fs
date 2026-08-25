@@ -910,22 +910,19 @@ type SpaceFieldDispatcher () =
 
             // process avatar input
             if World.isKeyboardKeyDown KeyboardKey.Left world then
-                World.applyBodyForce
-                    ((-v3UnitX * if World.getBodyGrounded avatarBody world then 500f else 250f).Transform (avatar.GetRotation world))
-                    None avatarBody world
+                World.applyBodyAngularImpulse
+                    (v3UnitZ * 0.02f)
+                    avatarBody world
             if World.isKeyboardKeyDown KeyboardKey.Right world then
-                World.applyBodyForce
-                    ((v3UnitX * if World.getBodyGrounded avatarBody world then 500f else 250f).Transform (avatar.GetRotation world))
+                World.applyBodyAngularImpulse
+                    (-v3UnitZ * 0.02f)
+                    avatarBody world
+            if World.isKeyboardKeyDown KeyboardKey.Up world then
+                World.applyBodyForce ((v3UnitY * 200f).Transform (avatar.GetRotation world))
                     None avatarBody world
-            if Gravity.localize (World.getGravity2d world) (avatar.GetGravity world) = v3Zero then // float around when no gravity
-                if World.isKeyboardKeyDown KeyboardKey.Up world then
-                    World.applyBodyForce ((v3UnitY * 200f).Transform (avatar.GetRotation world))
-                        None avatarBody world
-                if World.isKeyboardKeyDown KeyboardKey.Down world then
-                    World.applyBodyForce ((-v3UnitY * 200f).Transform (avatar.GetRotation world))
-                        None avatarBody world
-            elif World.isKeyboardKeyPressed KeyboardKey.Up world then
-                World.jumpBody false 300f avatarBody world
+            if World.isKeyboardKeyDown KeyboardKey.Down world then
+                World.applyBodyForce ((-v3UnitY * 200f).Transform (avatar.GetRotation world))
+                    None avatarBody world
 
             // process mouse interaction
             processMouseDragging spaceField world
