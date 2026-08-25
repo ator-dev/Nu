@@ -32,6 +32,7 @@ obj/
 refinement/
 piped/
 .vs/
+.idea/
 
 #########
 # Nuget #

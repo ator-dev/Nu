@@ -46,6 +46,9 @@
     <Project Path="Projects/Breakout Mmcc/Breakout Mmcc.fsproj">
       <BuildType Solution="Mixed|*" Project="Debug" />
     </Project>
+    <Project Path="Projects/Debris/Debris.fsproj">
+      <BuildType Solution="Mixed|*" Project="Debug" />
+    </Project>
     <Project Path="Projects/Jump Box/Jump Box.fsproj">
       <BuildType Solution="Mixed|*" Project="Debug" />
     </Project>
