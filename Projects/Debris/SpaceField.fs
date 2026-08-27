@@ -866,10 +866,10 @@ type SpaceFieldDispatcher () =
     // here we define the space field's behavior
     override this.Process (selectionResults, spaceField, world) =
 
-        World.setGravity2d v3Zero world // TODO: Set this only once?
-
         // declare scene when selected
         if spaceField.GetSelected world then
+
+            World.setGravity2d v3Zero world
 
             // clean up toys when initializing
             if FQueue.contains Select selectionResults then
